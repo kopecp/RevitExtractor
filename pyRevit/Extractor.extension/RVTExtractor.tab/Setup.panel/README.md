@@ -1,7 +1,26 @@
+# Setup panel / Panel Setup
+
+Four buttons live here. / W tym panelu są cztery przyciski.
+
+| Button / Przycisk | Revit | Purpose / Zadanie |
+| --- | --- | --- |
+| [`Export.pushbutton`](Export.pushbutton/README.md) (English · [Polski](Export.pushbutton/README.pl.md)) | 2022 and later / 2022 i nowsze | The one-button export: pick models in your folders, optionally pick views, run the Extractor in the background, with a status window. Works with **no model open**. Needs the extension's `lib/`. **Checked in Revit 2022.** / Eksport jednym przyciskiem: wybór modeli z folderów, opcjonalnie widoków, uruchomienie Extractora w tle, okno statusu. Działa **bez otwartego modelu**. Wymaga `lib/` rozszerzenia. **Sprawdzony w Revicie 2022.** |
+| [`RememberCloudModel.pushbutton`](RememberCloudModel.pushbutton/README.md) (English · [Polski](RememberCloudModel.pushbutton/README.pl.md)) | 2022 and later / 2022 i nowsze | Fallback for the Export button's **Cloud (ACC)** list: with a cloud model open, remembers its project and file name and its Revit links in `%APPDATA%\RevitExtractor\cloud-catalog.json` (client names: never share or commit). Read-only on the model; needs the extension's `lib/`. **Checked in Revit 2022.** / Rezerwa dla listy **Chmura (ACC)** przycisku Eksport: przy otwartym modelu z chmury zapamiętuje nazwę projektu i pliku oraz linki Revit w `%APPDATA%\RevitExtractor\cloud-catalog.json` (nazwy klienta: nie udostępniaj ani nie commituj). Tylko odczyt modelu; wymaga `lib/` rozszerzenia. **Sprawdzony w Revicie 2022.** |
+| [`ExportSetupLegacy.pushbutton`](ExportSetupLegacy.pushbutton/README.md) | 2022–2025 | Creates `index.json` from the open project. Verified in Revit 2022. / Tworzy `index.json` z otwartego projektu. Sprawdzony w Revit 2022. |
+| `ExportSetup.pushbutton` (below / poniżej) | 2026+ | Creates `index.json` and IFC setups from the open project. Not run in Revit by the agent. / Tworzy `index.json` i setupy IFC z otwartego projektu. |
+
+The two older buttons stay until the owner has verified `Export` in Revit. / Dwa starsze przyciski zostają do czasu, aż właściciel sprawdzi `Export` w Revicie.
+
+**Not verified:** exports on Revit 2025 failed on the test machine, and Revit 2026 and later are untested. Details: [Export](Export.pushbutton/README.md). / **Niezweryfikowane:** eksport w Revicie 2025 nie udał się na komputerze testowym, a Revit 2026 i nowsze są niesprawdzone. Szczegóły: [Eksport](Export.pushbutton/README.pl.md).
+
+---
+
 # Eksport setup — przycisk pyRevit
 
-Wariant dla **Revita 2022** znajduje się w osobnym folderze
-[`ExportSetup22.pushbutton`](ExportSetup22.pushbutton/README.md).
+For **Revit 2022–2025** use the separate folder
+[`ExportSetupLegacy.pushbutton`](ExportSetupLegacy.pushbutton/README.md) (English · [Polski](ExportSetupLegacy.pushbutton/README.pl.md)).
+Wariant dla **Revita 2022–2025** znajduje się w osobnym folderze
+[`ExportSetupLegacy.pushbutton`](ExportSetupLegacy.pushbutton/README.pl.md).
 Poniższa instrukcja dotyczy wariantu `ExportSetup.pushbutton` dla Revita 2026.
 
 Generator `index.json` dla natywnego Autodesk Revit Extractor 2026. Czyta widoki

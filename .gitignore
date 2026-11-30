@@ -3,3 +3,13 @@ node_modules/
 *.log
 test-*
 Analyzer/dist/
+
+# Cloud check reports contain client project names - never commit
+cloudcheck*.html
+cloudcheck*.txt
+# Results of the cloud cache checks (cloud-cache-checks.html) - same rule
+cache-test-result*.txt
+journal-lines*.txt
+RX-private/
+# Cloud name memory holds client project and file names - never commit
+cloud-catalog*.json
