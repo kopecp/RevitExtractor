@@ -2,7 +2,20 @@
 
 Lokalna aplikacja webowa do oglądania modelu SVF, rysunków PDF oraz właściwości z eksportu RevitExtractor. Główny ekran to interaktywny viewer 3D połączony z inspektorem elementów.
 
-## Uruchomienie
+## GitHub Pages
+
+**[Otwórz wersję online](https://kopecp.github.io/RevitExtractor/)** w Chrome lub Edge i wybierz **Otwórz folder**.
+Strona odczytuje wskazany `output` bez lokalnego Node.js; pliki modelu pozostają na komputerze.
+Po odświeżeniu wybierz folder ponownie. Dostępne są model 3D, PDF-y, parametry i tabele SQLite.
+Przycisk **Eksportuj z Revita** zawiera instrukcję oraz jeden interaktywny skrypt PowerShell.
+`Start-RevitExport.ps1` zaczyna od wyboru zainstalowanej wersji Revita z Extractorem.
+Można też ręcznie wskazać folder instalacji; lista wersji nie jest ograniczona do 2026.
+
+Publikację z brancha `online`, skrypt i wymagania opisuje [główna instrukcja](../README.md).
+`npm run build:pages` tworzy osobny katalog `dist`; lokalny serwer korzysta z `public`.
+Oba tryby współdzielą interpretację właściwości i modeli źródłowych.
+
+## Uruchomienie lokalne
 
 1. Uruchom **`Start-Analyzer.cmd`** w tym folderze.
 2. Otworzy się przeglądarka pod adresem **http://127.0.0.1:4317**.
@@ -10,7 +23,9 @@ Lokalna aplikacja webowa do oglądania modelu SVF, rysunków PDF oraz właściwo
 4. Aby otworzyć inny eksport, użyj **Otwórz folder**. Wybierz folder w oknie systemowym albo wklej jego pełną ścieżkę. Obsługiwane są folder `output`, jego katalog nadrzędny oraz `Resource`.
 5. Zatrzymaj serwer przez `Ctrl+C` w oknie terminala.
 
-Wymagany **Node.js 24 lub nowszy** oraz przeglądarka z WebGL (np. Chrome lub Edge). Python i venv nie są potrzebne. Zależności npm są tylko w lokalnym `node_modules`; launcher zainstaluje je, jeśli brakuje PDF.js. Nie ma instalacji globalnych ani kroku budowania frontendu.
+Wymagany **Node.js 24 lub nowszy** (zainstalowany samodzielnie lub z Company Portal) oraz przeglądarka z WebGL (np. Chrome lub Edge). Python i venv nie są potrzebne. Zależności npm są tylko w lokalnym `node_modules`; `Start-Analyzer.cmd` zainstaluje je, jeśli brakuje PDF.js, i zaufa magazynowi certyfikatów Windows (`NODE_USE_SYSTEM_CA=1`), więc firmowy proxy podpisujący HTTPS działa bez dodatkowej konfiguracji. Nie ma instalacji globalnych ani kroku budowania frontendu.
+
+English: needs **Node.js 24 or later** (install it yourself or from the Company Portal) and a WebGL browser (Chrome or Edge). No Python. `Start-Analyzer.cmd` installs the npm packages into the local `node_modules` when PDF.js is missing and trusts the Windows certificate store (`NODE_USE_SYSTEM_CA=1`), so a company proxy that re-signs HTTPS works without extra setup. If `npm ci` still reports a certificate error, run `npm config set cafile "<path to root.pem>"`; never disable `strict-ssl`.
 
 Uruchomienie z terminala:
 
@@ -84,7 +99,7 @@ Podgląd: [drzewo modeli](docs/source-models.png). Wyniki testów: [weryfikacja 
 - Lista widoków powstaje z rzeczywistych plików SVF/PDF. Nadrzędny `bubble.json` ostatniego eksportu zawiera część statusów `inprogress`, mimo obecności gotowych zasobów; te statusy nie blokują ich przeglądania.
 - Otwieranie natywnego `.rvt`, edycja modelu, zapisywanie zmian parametrów i federacja wielu eksportów nie są częścią tej wersji.
 - Interfejs jest przeznaczony przede wszystkim do pracy na komputerze. W bardzo wąskim panelu aplikacji warto otworzyć adres w normalnej przeglądarce.
-- Hosting nie został skonfigurowany. Przed publikacją potrzebny będzie osobny sposób dostarczania eksportów i kontrola dostępu; obecne API wyboru ścieżek służy wyłącznie do pracy lokalnej.
+- Wersja Pages używa wyboru folderu i odczytu plików w przeglądarce. Poniższe API serwera Node.js i wklejanie ścieżek dotyczą tylko trybu lokalnego.
 
 ## Struktura i testy
 
